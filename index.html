@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sorpresa Especial</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #141E30, #243B55);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      z-index: 2;
+    }
+
+    p {
+      font-size: 1.2rem;
+      opacity: 0.8;
+      z-index: 2;
+    }
+
+    .btn {
+      margin-top: 2rem;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 30px;
+      background: #ff4081;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.3s ease, background 0.3s ease;
+      z-index: 2;
+    }
+
+    .btn:hover {
+      transform: scale(1.1);
+      background: #f50057;
+    }
+
+    /* Fondo con partículas */
+    .particles {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .particle {
+      position: absolute;
+      width: 6px; height: 6px;
+      background: rgba(255,255,255,0.8);
+      border-radius: 50%;
+      animation: float 8s infinite ease-in-out;
+    }
+
+    @keyframes float {
+      from { transform: translateY(100vh) scale(0.5); opacity: 0; }
+      50%  { opacity: 1; }
+      to   { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="particles" id="particles"></div>
+
+  <h1>✨ Bienvenido a tu sorpresa ✨</h1>
+  <p>He preparado esto especialmente para ti con mucho cariño.</p>
+  <button class="btn" onclick="mostrarMensaje()">Descúbrelo 💖</button>
+
+  <!-- Música de fondo -->
+   <audio id="musica" autoplay loop>
+  <source src="audio/mp3.mpeg" type="audio/mpeg">
+</audio>
+
+
+  <script>
+    // Generar partículas aleatorias
+    const particlesContainer = document.getElementById('particles');
+    for (let i = 0; i < 40; i++) {
+      const particle = document.createElement('div');
+      particle.classList.add('particle');
+      particle.style.left = Math.random() * 100 + 'vw';
+      particle.style.animationDuration = (5 + Math.random() * 5) + 's';
+      particle.style.animationDelay = Math.random() * 5 + 's';
+      particlesContainer.appendChild(particle);
+    }
+
+    // Mensajes infinitos
+    function mostrarMensaje() {
+      const musica = document.getElementById("musica");
+      musica.play(); // empieza la música cuando se hace clic
+
+     
+    const mensajes = [
+      "💝 Esta página es solo para ti...",
+      " Porque eres alguien muy especial ",
+      " Gracias por estar en mi vida ",
+      " Siempre habrá un nuevo mensaje para ti ",
+      " Tu sonrisa ilumina mis días ",
+      " Me encanta cada momento contigo ",
+      " Eres mi persona favorita en el mundo ",
+      " Contigo todo tiene más sentido ",
+      " Eres la melodía que alegra mi vida ",
+      " Eres única y vales más que un tesoro "
+    ];
+
+    let i = 0;
+    let intervalo = setInterval(() => {
+      if (i < mensajes.length) {
+        alert(mensajes[i]);
+        i++;
+      } else {
+        clearInterval(intervalo);
+        alert("Fin de la sorpresa. ¡Gracias por verla!");
+      }
+    }, 1000);
+  }
+  </script>
+</body>
+</html>
